@@ -1,0 +1,23 @@
+{
+  "name": "aral",
+  "private": true,
+  "version": "3.0.0",
+  "workspaces": [
+    "packages/*",
+    "content"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build:content": "npm run build -w content",
+    "dev:server": "npm run dev -w @aral/server",
+    "dev:app": "npm run dev -w @aral/app"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

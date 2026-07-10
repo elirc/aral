@@ -1,0 +1,97 @@
+# gloss is word-aligned to tl; vocabId null for words with no vocab entry
+- id: s_mag_umaga
+  tl: "Magandang umaga po."
+  en: "Good morning."
+  register: formal
+  gloss:
+    - { w: Magandang, vocabId: v_maganda }
+    - { w: umaga, vocabId: v_umaga }
+    - { w: po, vocabId: v_po }
+  audio_ref: s_mag_umaga
+- id: s_mag_hapon
+  tl: "Magandang hapon."
+  en: "Good afternoon."
+  register: casual
+  gloss:
+    - { w: Magandang, vocabId: v_maganda }
+    - { w: hapon, vocabId: v_hapon }
+  audio_ref: s_mag_hapon
+- id: s_mag_gabi
+  tl: "Magandang gabi."
+  en: "Good evening."
+  register: casual
+  gloss:
+    - { w: Magandang, vocabId: v_maganda }
+    - { w: gabi, vocabId: v_gabi }
+  audio_ref: s_mag_gabi
+- id: s_salamat_po
+  tl: "Salamat po."
+  en: "Thank you."
+  register: formal
+  gloss:
+    - { w: Salamat, vocabId: v_salamat }
+    - { w: po, vocabId: v_po }
+  audio_ref: s_salamat_po
+- id: s_paalam
+  tl: "Paalam!"
+  en: "Goodbye!"
+  register: casual
+  gloss:
+    - { w: Paalam, vocabId: v_paalam }
+  audio_ref: s_paalam
+- id: s_kumusta_ka
+  tl: "Kumusta ka?"
+  en: "How are you?"
+  register: casual
+  gloss:
+    - { w: Kumusta, vocabId: v_kumusta }
+    - { w: ka, vocabId: v_ka }
+  audio_ref: s_kumusta_ka
+- id: s_kumusta_po_kayo
+  tl: "Kumusta po kayo?"
+  en: "How are you?"
+  register: formal
+  gloss:
+    - { w: Kumusta, vocabId: v_kumusta }
+    - { w: po, vocabId: v_po }
+    - { w: kayo, vocabId: v_kayo }
+  audio_ref: s_kumusta_po_kayo
+- id: s_mabuti_ako
+  tl: "Mabuti ako."
+  en: "I am fine."
+  register: casual
+  alt: ["I'm fine.", "I am well."]
+  gloss:
+    - { w: Mabuti, vocabId: v_mabuti }
+    - { w: ako, vocabId: v_ako }
+  audio_ref: s_mabuti_ako
+- id: s_mabuti_rin
+  tl: "Mabuti rin ako."
+  en: "I am also fine."
+  register: casual
+  alt: ["I'm also fine.", "I am fine too."]
+  gloss:
+    - { w: Mabuti, vocabId: v_mabuti }
+    - { w: rin, vocabId: v_rin }
+    - { w: ako, vocabId: v_ako }
+  audio_ref: s_mabuti_rin
+- id: s_ako_si_ana
+  tl: "Ako si Ana."
+  en: "I am Ana."
+  register: casual
+  alt: ["I'm Ana."]
+  gloss:
+    - { w: Ako, vocabId: v_ako }
+    - { w: si, vocabId: v_si }
+    - { w: Ana, vocabId: null }
+  audio_ref: s_ako_si_ana
+- id: s_ano_pangalan
+  tl: "Ano ang pangalan mo?"
+  en: "What is your name?"
+  register: casual
+  gloss:
+    - { w: Ano, vocabId: v_ano }
+    - { w: ang, vocabId: v_ang }
+    - { w: pangalan, vocabId: v_pangalan }
+    - { w: mo, vocabId: v_mo }
+  audio_ref: s_ano_pangalan

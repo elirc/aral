@@ -1,0 +1,58 @@
+id: u_greetings
+title: Greetings
+order: 1
+lessons:
+  - id: l_greetings_1
+    title: Good morning
+    order: 1
+    tip:
+      title: The magic word "po"
+      body_md: |
+        Add **po** to any sentence to make it polite — use it with elders,
+        strangers, and anyone you want to show respect to.
+        *Salamat* → *Salamat po*.
+    exercises:
+      - { type: choice, id: e_g1_1, prompt: "How do you say 'good morning'?", correct: "Magandang umaga po", distractors: ["Magandang gabi", "Salamat po", "Paalam"], sentenceId: s_mag_umaga, mistakeNote: "maganda = beautiful/good, umaga = morning." }
+      - { type: translate_taps, id: e_g1_2, sentenceId: s_mag_umaga, direction: tl_to_en, wordBank: [Good, morning, evening, night, thanks, you], mistakeNote: null }
+      - { type: listen_taps, id: e_g1_3, sentenceId: s_mag_umaga, wordBank: [Magandang, umaga, po, gabi, salamat, ka], mistakeNote: null }
+      - { type: match_pairs, id: e_g1_4, pairs: [{ vocabId: v_umaga }, { vocabId: v_gabi }, { vocabId: v_salamat }, { vocabId: v_paalam }, { vocabId: v_po }] }
+      - { type: fill_blank, id: e_g1_5, sentenceId: s_mag_umaga, blankIndex: 1, options: [umaga, gabi, po, ka], mistakeNote: "It's morning — umaga." }
+      - { type: choice, id: e_g1_6, prompt: "'Paalam!' means...", correct: "Goodbye!", distractors: ["Good evening!", "Thank you!", "Yes!"], sentenceId: s_paalam, mistakeNote: null }
+      - { type: translate_taps, id: e_g1_7, sentenceId: s_mag_gabi, direction: en_to_tl, wordBank: [Magandang, gabi, umaga, po, paalam, salamat], mistakeNote: null }
+      - { type: listen_taps, id: e_g1_8, sentenceId: s_paalam, wordBank: [Paalam, Salamat, Kumusta, po, oo, hindi], mistakeNote: null }
+      - { type: fill_blank, id: e_g1_9, sentenceId: s_salamat_po, blankIndex: 1, options: [po, ka, ako, ang], mistakeNote: "po makes it polite." }
+      - { type: choice, id: e_g1_10, prompt: "Which particle makes speech polite?", correct: "po", distractors: [ka, ang, rin], sentenceId: null, mistakeNote: null }
+  - id: l_greetings_2
+    title: How are you?
+    order: 2
+    tip: null
+    exercises:
+      - { type: choice, id: e_g2_1, prompt: "'Kumusta ka?' means...", correct: "How are you?", distractors: ["Good morning.", "What is your name?", "Goodbye!"], sentenceId: s_kumusta_ka, mistakeNote: null }
+      - { type: translate_taps, id: e_g2_2, sentenceId: s_kumusta_ka, direction: tl_to_en, wordBank: [How, are, you, fine, good, name], mistakeNote: null }
+      - { type: listen_taps, id: e_g2_3, sentenceId: s_kumusta_ka, wordBank: [Kumusta, ka, po, kayo, mabuti, ako], mistakeNote: null }
+      - { type: translate_taps, id: e_g2_4, sentenceId: s_mabuti_ako, direction: en_to_tl, wordBank: [Mabuti, ako, rin, ka, hindi, oo], mistakeNote: null }
+      - { type: fill_blank, id: e_g2_5, sentenceId: s_mabuti_ako, blankIndex: 0, options: [Mabuti, Magandang, Paalam, Oo], mistakeNote: "mabuti = fine/well." }
+      - { type: match_pairs, id: e_g2_6, pairs: [{ vocabId: v_kumusta }, { vocabId: v_mabuti }, { vocabId: v_ako }, { vocabId: v_ka }, { vocabId: v_oo }] }
+      - { type: choice, id: e_g2_7, prompt: "Someone asks how you are. Reply 'I'm also fine':", correct: "Mabuti rin ako.", distractors: ["Mabuti ka.", "Hindi po.", "Paalam!"], sentenceId: s_mabuti_rin, mistakeNote: "rin = also." }
+      - { type: translate_taps, id: e_g2_8, sentenceId: s_kumusta_po_kayo, direction: tl_to_en, wordBank: [How, are, you, fine, thanks, morning], mistakeNote: null }
+      - { type: listen_taps, id: e_g2_9, sentenceId: s_mabuti_rin, wordBank: [Mabuti, rin, ako, ka, hindi, po], mistakeNote: null }
+      - { type: fill_blank, id: e_g2_10, sentenceId: s_kumusta_po_kayo, blankIndex: 1, options: [po, ka, ang, mo], mistakeNote: "The polite version uses po + kayo." }
+  - id: l_greetings_3
+    title: Introductions
+    order: 3
+    tip:
+      title: '"si" before names'
+      body_md: |
+        Put **si** before a person's name: *Ako **si** Ana* — "I am Ana".
+        It has no English translation; it just marks that a name follows.
+    exercises:
+      - { type: choice, id: e_g3_1, prompt: "'Ano ang pangalan mo?' means...", correct: "What is your name?", distractors: ["How are you?", "Who is she?", "Where are you?"], sentenceId: s_ano_pangalan, mistakeNote: "pangalan = name." }
+      - { type: translate_taps, id: e_g3_2, sentenceId: s_ako_si_ana, direction: en_to_tl, wordBank: [Ako, si, Ana, ang, ka, mo], mistakeNote: null }
+      - { type: listen_taps, id: e_g3_3, sentenceId: s_ako_si_ana, wordBank: [Ako, si, Ana, ang, pangalan, mo], mistakeNote: null }
+      - { type: fill_blank, id: e_g3_4, sentenceId: s_ako_si_ana, blankIndex: 1, options: [si, ang, po, mo], mistakeNote: "si marks a person's name." }
+      - { type: translate_taps, id: e_g3_5, sentenceId: s_ano_pangalan, direction: tl_to_en, wordBank: [What, is, your, name, how, fine], mistakeNote: null }
+      - { type: match_pairs, id: e_g3_6, pairs: [{ vocabId: v_ano }, { vocabId: v_pangalan }, { vocabId: v_mo }, { vocabId: v_ikaw }, { vocabId: v_hindi }] }
+      - { type: fill_blank, id: e_g3_7, sentenceId: s_ano_pangalan, blankIndex: 2, options: [pangalan, umaga, kumusta, mabuti], mistakeNote: null }
+      - { type: choice, id: e_g3_8, prompt: "'mo' means...", correct: "your", distractors: [my, his, our], sentenceId: null, mistakeNote: null }
+      - { type: listen_taps, id: e_g3_9, sentenceId: s_ano_pangalan, wordBank: [Ano, ang, pangalan, mo, ka, si], mistakeNote: null }
+      - { type: translate_taps, id: e_g3_10, sentenceId: s_mag_hapon, direction: en_to_tl, wordBank: [Magandang, hapon, umaga, gabi, po, salamat], mistakeNote: null }

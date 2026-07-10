@@ -1,0 +1,22 @@
+# id, tl, en, root, pos, stress_tl (´ marks stressed vowel), audio_ref
+- { id: v_kumusta, tl: kumusta, en: "how are you; hello", root: kumusta, pos: phrase, stress_tl: "kumustá", audio_ref: v_kumusta }
+- { id: v_maganda, tl: maganda, en: "beautiful; good", root: ganda, pos: adj, stress_tl: "magandá", audio_ref: v_maganda }
+- { id: v_umaga, tl: umaga, en: morning, root: umaga, pos: noun, stress_tl: "umága", audio_ref: v_umaga }
+- { id: v_hapon, tl: hapon, en: afternoon, root: hapon, pos: noun, stress_tl: "hápon", audio_ref: v_hapon }
+- { id: v_gabi, tl: gabi, en: "evening; night", root: gabi, pos: noun, stress_tl: "gabí", audio_ref: v_gabi }
+- { id: v_salamat, tl: salamat, en: thank you, root: salamat, pos: phrase, stress_tl: "salámat", audio_ref: v_salamat }
+- { id: v_paalam, tl: paalam, en: goodbye, root: paalam, pos: phrase, stress_tl: "paálam", audio_ref: v_paalam }
+- { id: v_po, tl: po, en: politeness particle, root: po, pos: particle, stress_tl: "pô", audio_ref: v_po }
+- { id: v_oo, tl: oo, en: "yes", root: oo, pos: particle, stress_tl: "óo", audio_ref: v_oo }
+- { id: v_hindi, tl: hindi, en: "no; not", root: hindi, pos: particle, stress_tl: "hindî", audio_ref: v_hindi }
+- { id: v_ka, tl: ka, en: you, root: ka, pos: pronoun, stress_tl: "ka", audio_ref: v_ka }
+- { id: v_kayo, tl: kayo, en: "you (polite/plural)", root: kayo, pos: pronoun, stress_tl: "kayó", audio_ref: v_kayo }
+- { id: v_ako, tl: ako, en: "I; me", root: ako, pos: pronoun, stress_tl: "akó", audio_ref: v_ako }
+- { id: v_mabuti, tl: mabuti, en: "fine; well", root: buti, pos: adj, stress_tl: "mabúti", audio_ref: v_mabuti }
+- { id: v_rin, tl: rin, en: "also; too", root: din, pos: particle, stress_tl: "rin", audio_ref: v_rin }
+- { id: v_si, tl: si, en: name marker, root: si, pos: particle, stress_tl: "si", audio_ref: v_si }
+- { id: v_ang, tl: ang, en: topic marker, root: ang, pos: particle, stress_tl: "ang", audio_ref: v_ang }
+- { id: v_ano, tl: ano, en: what, root: ano, pos: pronoun, stress_tl: "anó", audio_ref: v_ano }
+- { id: v_pangalan, tl: pangalan, en: name, root: ngalan, pos: noun, stress_tl: "pangálan", audio_ref: v_pangalan }
+- { id: v_mo, tl: mo, en: "your; you (agent)", root: mo, pos: pronoun, stress_tl: "mo", audio_ref: v_mo }
+- { id: v_ikaw, tl: ikaw, en: "you (topic)", root: ikaw, pos: pronoun, stress_tl: "ikáw", audio_ref: v_ikaw }

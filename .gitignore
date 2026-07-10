@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+coverage/
+content/dist/
+packages/server/data/
+packages/app/dev-dist/
+packages/app/android/
+packages/app/ios/
+packages/app/public/assets/sql-wasm.wasm
