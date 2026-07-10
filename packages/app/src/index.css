@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Minimum 44px tap targets (C5) */
+button {
+  min-height: 44px;
+}

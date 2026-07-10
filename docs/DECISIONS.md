@@ -53,6 +53,17 @@
   dependencies: `@types/node`, `@types/js-yaml`, `@types/react`,
   `@types/react-dom`. Strictly interpreting §4.3 to exclude them would make the
   approved `typescript` strict mode unusable with the approved runtime deps.
+- **D17 Account switching wipes local data:** logging into a different account
+  than the last one recorded on this device wipes the local DB first, so two
+  users' event logs never merge into one stream.
+- **D18 No @vitejs/plugin-react:** not on the approved list; Vite's esbuild
+  transforms TSX natively (tsconfig `jsx: react-jsx`). Costs fast-refresh in dev
+  (full page reload), nothing in production.
+- **D19 Review XP:** unspecified by the spec; a completed review session grants
+  10 XP via `review_completed.xp` (symmetric with lessons, no perfect bonus).
+- **D20 Tailwind without autoprefixer:** autoprefixer isn't on the approved
+  list; Tailwind v3 runs as the sole PostCSS plugin. Target browsers (evergreen +
+  Capacitor webviews) don't need legacy prefixes.
 - **D15 Sentence `alt` answers:** `Sentence` schema gains optional `alt: string[]`
   (default `[]`) per §8.4. `alt` entries apply to the direction whose target they match
   (compared canonically against the graded target text).
