@@ -30,7 +30,32 @@ interface AppState {
   record: (events: ProgressEvent[]) => Promise<void>;
   /** merge server events (already synced) and re-derive */
   mergeRemote: (events: ProgressEvent[]) => Promise<void>;
+  replaceEvent: (oldId: string, replacement: ProgressEvent) => Promise<void>;
   rederive: () => void;
+}
+
+/** Mirror SQLite's INSERT OR IGNORE first-write-wins event-id behavior. */
+export function appendUniqueEvents(
+  existing: ProgressEvent[],
+  incoming: ProgressEvent[],
+): ProgressEvent[] {
+  const seen = new Set(existing.map((event) => event.id));
+  const fresh = incoming.filter((event) => {
+    if (seen.has(event.id)) return false;
+    seen.add(event.id);
+    return true;
+  });
+  return fresh.length === 0 ? existing : [...existing, ...fresh];
+}
+
+// SQLite writes and their snapshot refresh form one ordered operation. Without
+// this queue, two callers can read back and publish snapshots out of order.
+let eventWriteTail: Promise<void> = Promise.resolve();
+
+function enqueueEventWrite(operation: () => Promise<void>): Promise<void> {
+  const result = eventWriteTail.then(operation, operation);
+  eventWriteTail = result.catch(() => undefined);
+  return result;
 }
 
 export const useApp = create<AppState>((set, get) => ({
@@ -48,26 +73,65 @@ export const useApp = create<AppState>((set, get) => ({
   setLoggedIn: (loggedIn) => set({ loggedIn }),
 
   hydrate: (events, cached) => {
-    set({ events, derived: cached, ready: true });
+    set({ events: appendUniqueEvents([], events), derived: cached, ready: true });
     get().rederive();
   },
 
-  record: async (newEvents) => {
-    await eventsDao.append(newEvents);
-    set({ events: [...get().events, ...newEvents] });
-    get().rederive();
-    await kvSet("derived_snapshot", get().derived);
-  },
+  record: (newEvents) =>
+    enqueueEventWrite(async () => {
+      let writeFailed = false;
+      let writeError: unknown;
+      try {
+        await eventsDao.append(newEvents);
+      } catch (error) {
+        writeFailed = true;
+        writeError = error;
+      }
 
-  mergeRemote: async (remote) => {
-    const known = new Set(get().events.map((e) => e.id));
-    const fresh = remote.filter((e) => !known.has(e.id));
-    if (fresh.length === 0) return;
-    await eventsDao.mergeRemote(fresh);
-    set({ events: [...get().events, ...fresh] });
-    get().rederive();
-    await kvSet("derived_snapshot", get().derived);
-  },
+      // The DAO is authoritative: INSERT OR IGNORE may have retained a
+      // different payload for an existing id, and a failed batch may have
+      // persisted an earlier row before throwing.
+      const persisted = await eventsDao.listAll();
+      set({ events: appendUniqueEvents([], persisted) });
+      get().rederive();
+      await kvSet("derived_snapshot", get().derived);
+      if (writeFailed) throw writeError;
+    }),
+
+  mergeRemote: (remote) =>
+    enqueueEventWrite(async () => {
+      let writeFailed = false;
+      let writeError: unknown;
+      try {
+        await eventsDao.mergeRemote(remote);
+      } catch (error) {
+        writeFailed = true;
+        writeError = error;
+      }
+
+      const persisted = await eventsDao.listAll();
+      set({ events: appendUniqueEvents([], persisted) });
+      get().rederive();
+      await kvSet("derived_snapshot", get().derived);
+      if (writeFailed) throw writeError;
+    }),
+
+  replaceEvent: (oldId, replacement) =>
+    enqueueEventWrite(async () => {
+      let writeFailed = false;
+      let writeError: unknown;
+      try {
+        await eventsDao.replaceEvent(oldId, replacement);
+      } catch (error) {
+        writeFailed = true;
+        writeError = error;
+      }
+      const persisted = await eventsDao.listAll();
+      set({ events: appendUniqueEvents([], persisted) });
+      get().rederive();
+      await kvSet("derived_snapshot", get().derived);
+      if (writeFailed) throw writeError;
+    }),
 
   rederive: () => {
     const { events, bundle } = get();
@@ -77,11 +141,13 @@ export const useApp = create<AppState>((set, get) => ({
 
 /** Boot hydration: cached snapshot first, then authoritative re-reduce. */
 export async function hydrateStore(): Promise<void> {
-  const [events, cached, tokens] = await Promise.all([
-    eventsDao.listAll(),
-    kvGet<DerivedState>("derived_snapshot"),
-    kvGet("auth_tokens"),
-  ]);
-  useApp.getState().setLoggedIn(tokens !== null);
-  useApp.getState().hydrate(events, cached);
+  return enqueueEventWrite(async () => {
+    const [events, cached, tokens] = await Promise.all([
+      eventsDao.listAll(),
+      kvGet<DerivedState>("derived_snapshot"),
+      kvGet("auth_tokens"),
+    ]);
+    useApp.getState().setLoggedIn(tokens !== null);
+    useApp.getState().hydrate(events, cached);
+  });
 }

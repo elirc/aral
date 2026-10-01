@@ -1,6 +1,6 @@
 import type { Bundle } from "./content";
 import { lessonItems } from "./content";
-import { orderEvents, type ProgressEvent } from "./events";
+import { firstEventsById, orderEvents, type ProgressEvent } from "./events";
 import { computeHearts, computeStreak, computeXp } from "./gamification";
 import { computeSrsState, type SrsState } from "./srs";
 
@@ -26,7 +26,7 @@ export function rebuildDerivedState(
   tzOffsetMin: number,
   bundle: Bundle | null,
 ): DerivedState {
-  const ordered = orderEvents(events);
+  const ordered = orderEvents(firstEventsById(events));
   const completed = new Set<string>();
   const settings: Record<string, string> = {};
   for (const ev of ordered) {

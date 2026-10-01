@@ -1,0 +1,14 @@
+
+> @aral/shared@3.0.0 test
+> vitest run src/derived.test.ts --maxWorkers=1 --minWorkers=1 --testTimeout=30000
+
+
+ RUN  v2.1.9 C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/46f416b83060/packages/shared
+
+ ✓ src/derived.test.ts (4 tests) 44ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:51:44
+   Duration  28.40s (transform 8.32s, setup 0ms, collect 9.26s, tests 44ms, environment 2ms, prepare 7.57s)
+

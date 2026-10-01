@@ -59,3 +59,7 @@ device converges — proven by the two-device convergence test
 
 See `docs/BLOCKED.md` for the three environment-bound checks that need a human
 with a browser / a Mac.
+
+## Source-based improvement course
+
+[Start the course](astraupskill/README.md). Follow event identity, queued persistence reconciliation, and clock-correction regression tests.

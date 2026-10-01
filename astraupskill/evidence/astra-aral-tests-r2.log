@@ -1,0 +1,71 @@
+
+> @aral/app@3.0.0 test
+> vitest run --maxWorkers=1 --minWorkers=1 --testTimeout=30000 --hookTimeout=30000
+
+
+ RUN  v2.1.9 C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/46f416b83060/packages/app
+
+ ✓ src/state/store.test.ts (6 tests) 506ms
+ ✓ src/engine/lessonMachine.test.ts (11 tests) 167ms
+ ✓ src/state/derived.property.test.ts (1 test) 9461ms
+   ✓ derived state: rebuild == incremental (T12) > 500 random events, applied one-by-one, equal a from-scratch rebuild 9415ms
+
+ Test Files  3 passed (3)
+      Tests  18 passed (18)
+   Start at  15:26:56
+   Duration  53.44s (transform 7.37s, setup 0ms, collect 11.41s, tests 10.13s, environment 55ms, prepare 5.82s)
+
+
+> @aral/server@3.0.0 test
+> vitest run --maxWorkers=1 --minWorkers=1 --testTimeout=30000 --hookTimeout=30000
+
+
+ RUN  v2.1.9 C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/46f416b83060/packages/server
+
+ ✓ test/convergence.test.ts (1 test) 4124ms
+   ✓ two-device sync convergence (T14) > interleaved offline activity converges to identical derived state 4081ms
+ ✓ test/server.test.ts (7 tests) 29821ms
+   ✓ server integration (in-memory libsql) > registers, logs in, and rejects duplicate registration 11009ms
+   ✓ server integration (in-memory libsql) > rotates refresh tokens: old token single-use 4604ms
+   ✓ server integration (in-memory libsql) > push is idempotent: duplicate events accepted but deduped 3914ms
+   ✓ server integration (in-memory libsql) > rejects events >24h in the server future (E5) 2988ms
+   ✓ server integration (in-memory libsql) > pull pages by cursor and users are isolated 6609ms
+   ✓ server integration (in-memory libsql) > serves /health and 404s unknown bundles 368ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  15:28:06
+   Duration  113.05s (transform 7.78s, setup 0ms, collect 62.79s, tests 33.94s, environment 46ms, prepare 8.93s)
+
+
+> @aral/shared@3.0.0 test
+> vitest run --maxWorkers=1 --minWorkers=1 --testTimeout=30000 --hookTimeout=30000
+
+
+ RUN  v2.1.9 C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/46f416b83060/packages/shared
+
+ ✓ src/gamification.test.ts (13 tests) 301ms
+ ✓ src/events.test.ts (25 tests) 202ms
+ ✓ src/srs.test.ts (9 tests) 61ms
+ ✓ src/derived.test.ts (4 tests) 55ms
+ ✓ src/grading.test.ts (12 tests) 121ms
+
+ Test Files  5 passed (5)
+      Tests  63 passed (63)
+   Start at  15:30:22
+   Duration  80.11s (transform 6.92s, setup 0ms, collect 10.09s, tests 739ms, environment 12ms, prepare 25.39s)
+
+
+> content@3.0.0 test
+> vitest run --maxWorkers=1 --minWorkers=1 --testTimeout=30000 --hookTimeout=30000
+
+
+ RUN  v2.1.9 C:/Users/Owner/Desktop/AstraOrganized2/astra-remaining-improvements/stage/46f416b83060/content
+
+ ✓ compile.test.ts (13 tests) 372ms
+
+ Test Files  1 passed (1)
+      Tests  13 passed (13)
+   Start at  15:32:11
+   Duration  24.70s (transform 8.76s, setup 0ms, collect 9.65s, tests 372ms, environment 1ms, prepare 4.44s)
+

@@ -46,7 +46,7 @@ async function pushOnce(): Promise<void> {
         occurredAt: isoWithOffset(now),
         tzOffsetMin: currentTzOffsetMin(now),
       });
-      await eventsDao.replaceEvent(rej.id, replacement);
+      await useApp.getState().replaceEvent(rej.id, replacement);
     }
   }
 }

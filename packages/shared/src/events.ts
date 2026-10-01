@@ -47,6 +47,21 @@ export type ProgressEvent = z.infer<typeof ProgressEvent>;
 export type EventKind = ProgressEvent["kind"];
 export type ReviewGrade = Extract<ProgressEvent, { kind: "review_graded" }>["grade"];
 
+/**
+ * Apply the event-log's first-write-wins idempotency rule in arrival/storage
+ * order. This must happen before timestamp ordering: a later conflicting
+ * retry with the same id must not replace the payload SQLite retained with
+ * `INSERT OR IGNORE` merely because it claims an earlier timestamp.
+ */
+export function firstEventsById<T extends { id: string }>(events: T[]): T[] {
+  const seen = new Set<string>();
+  return events.filter((event) => {
+    if (seen.has(event.id)) return false;
+    seen.add(event.id);
+    return true;
+  });
+}
+
 /** E4 ordering: (occurredAt, id), ties broken by id lexicographic. */
 export function orderEvents<T extends { occurredAt: string; id: string }>(events: T[]): T[] {
   return [...events].sort((a, b) => {

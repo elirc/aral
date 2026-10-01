@@ -1,0 +1,20 @@
+
+> aral@3.0.0 typecheck
+> npm run typecheck --workspaces --if-present
+
+
+> @aral/app@3.0.0 typecheck
+> tsc --noEmit
+
+
+> @aral/server@3.0.0 typecheck
+> tsc --noEmit
+
+
+> @aral/shared@3.0.0 typecheck
+> tsc --noEmit
+
+
+> content@3.0.0 typecheck
+> tsc --noEmit
+
